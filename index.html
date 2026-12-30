@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SketchNet — a digit recognizer trained on MNIST</title>
+  <meta name="description" content="Draw a digit and a small neural network trained from scratch on MNIST guesses it live. Runs fully in the browser." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23111'/%3E%3Ctext x='16' y='24' font-size='22' text-anchor='middle' fill='%23fff' font-family='Georgia,serif'%3E7%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <div>
+        <h1 class="site-title">SketchNet</h1>
+        <p class="site-sub">A small neural network that reads handwritten digits. I trained it on MNIST and it runs fully in your browser.</p>
+      </div>
+      <nav class="site-nav" aria-label="Page sections">
+        <a href="#draw">Draw</a>
+        <a href="#filters">Neurons</a>
+        <a href="#test">Test digits</a>
+        <a href="#training">Training</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="draw" class="section demo-grid">
+      <div class="pad-col">
+        <div class="section-label">Draw a digit</div>
+        <p class="hint">Use your mouse or finger. Draw one digit from 0 to 9, big and in the middle of the black square.</p>
+        <div class="pad-frame">
+          <canvas id="pad" width="280" height="280" aria-label="Drawing pad"></canvas>
+        </div>
+        <div class="pad-actions">
+          <button id="clearBtn" type="button">Clear pad</button>
+          <button id="resetBtn" type="button">Reset learning</button>
+        </div>
+
+        <div class="teach-box" id="teachBox">
+          <div class="teach-title">Wrong answer? Tap the correct digit to teach it:</div>
+          <div class="teach-digits" id="teachDigits"></div>
+          <div class="teach-note" id="teachNote"></div>
+        </div>
+      </div>
+
+      <div class="result-col">
+        <div class="section-label">What the network thinks</div>
+        <div class="answer">
+          <span class="answer-label">guess</span>
+          <span class="answer-digit" id="answerDigit">–</span>
+          <span class="answer-conf" id="answerConf"></span>
+        </div>
+        <p class="answer-note" id="answerNote"></p>
+
+        <div class="bars" id="bars"></div>
+
+        <div class="seen-row">
+          <div>
+            <div class="mini-title">What the model actually sees</div>
+            <canvas id="preview" width="28" height="28" class="preview" aria-label="The 28 by 28 image the network receives"></canvas>
+          </div>
+          <p class="seen-note" id="seenNote"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="filters" class="section">
+      <div class="section-label">What the 128 hidden neurons look for</div>
+      <p class="hint">Each square is one hidden neuron's weights, drawn as a 28×28 image. Dark cells mean “look here”. Nobody told the network what a digit is. It found edges, loops and strokes on its own from the training data.</p>
+      <div class="filters-wrap">
+        <canvas id="filtersCanvas" aria-label="Weights of the 128 hidden neurons"></canvas>
+      </div>
+    </section>
+
+    <section id="test" class="section">
+      <div class="section-label">Tested on digits it never saw</div>
+      <p class="hint">50 random digits from the MNIST test set. The number under each image is the real answer. Green means the network got it right, red means it missed. Click any digit to send it to the network.</p>
+      <div class="test-summary" id="testSummary"></div>
+      <div class="test-strip" id="testStrip"></div>
+    </section>
+
+    <section id="training" class="section">
+      <div class="section-label">Training numbers</div>
+      <dl class="stats-grid" id="statsGrid"></dl>
+      <div class="training-notes">
+        <p>No TensorFlow, no PyTorch. The whole network is about 60 lines of numpy in <code>train/train.py</code>: two weight layers, ReLU, softmax, backprop and the Adam optimizer, all written by hand.</p>
+        <p id="trainingMixups"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Made by Manish Gautam, second-year B.Tech CSE (AI-ML), as a mini project. Dataset: MNIST (LeCun, Cortes and Burges). The network can be wrong. Teach it if you like.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
