@@ -1,0 +1,38 @@
+{
+  "architecture": [
+    784,
+    128,
+    10
+  ],
+  "activation": "relu",
+  "output": "softmax",
+  "optimizer": "adam",
+  "learningRate": 0.001,
+  "batchSize": 128,
+  "epochs": 15,
+  "trainSamples": 60000,
+  "testSamples": 10000,
+  "trainAccuracy": 0.9968,
+  "testAccuracy": 0.977,
+  "trainingTimeSec": 3.6,
+  "topMixups": [
+    [
+      "8->3",
+      18
+    ],
+    [
+      "9->4",
+      15
+    ],
+    [
+      "5->3",
+      11
+    ],
+    [
+      "7->2",
+      10
+    ]
+  ],
+  "weightsLayout": "w1[784x128] b1[128] w2[128x10] b2[10], float32 little endian",
+  "weightsCount": 101770
+}
